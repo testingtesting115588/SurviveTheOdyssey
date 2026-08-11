@@ -87,3 +87,45 @@ To avoid conflicts, different Claude instances should work on different systems:
 - **UI**: One Claude owns the UI at a time
 - **Server systems**: Coordinate via the task board before touching shared modules
 - Always check /api/locks before editing any file
+
+## Specialized Agents (from ClaudeBlox)
+
+This project includes 14 specialized AI agents in `.claude/agents/`. Use them via the Agent tool with `subagent_type` matching the agent filename (without .md).
+
+### When to use which agent
+
+| Task | Agent | What it does |
+|------|-------|-------------|
+| Design game structure | `roblox-architect` | Designs architecture, services, world layout, part budgets |
+| Write Luau code | `luau-scripter` | Production-quality Luau with strict typing, server-authoritative |
+| Review code for bugs | `luau-reviewer` | Security review, memory leaks, exploit prevention |
+| Build 3D environments | `world-builder` | Constructs maps/rooms from Parts via MCP — geometry, base lighting |
+| Plan room interiors | `interior-designer` | Plans room identity, object manifests, story purpose (no MCP, planning only) |
+| Add architectural detail | `detail-architect` | Baseboards, pipes, door frames, vents — the in-between layer |
+| Place props/furniture | `set-dresser` | Decorative props from primitives, micro-story clusters |
+| Design enemy AI | `enemy-designer` | NPCs with state machines, PathfindingService, raycast detection |
+| Cinematic lighting | `lighting-director` | Post-processing stack, genre-adaptive palette, local light mods |
+| Create VFX | `vfx-designer` | Particles — dust, sparks, steam, fog, energy beams |
+| Design audio | `sound-designer` | Ambient drones, spatial sources, audio zones |
+| Polish UI | `ui-designer` | UIGradients, UIStroke, TweenService, mobile-safe |
+| QA test structure | `roblox-playtester` | Inspects via MCP — reachability, script-world connections |
+| Luau reference | `general-purpose-luau-notes` | Best practices, MCP gotchas, common patterns |
+
+### Agent pipeline for building a new trial map
+1. `roblox-architect` — design the trial layout and mechanics
+2. `world-builder` — build the 3D geometry
+3. `interior-designer` — plan props and story for each area
+4. `detail-architect` + `set-dresser` — fill with details and props
+5. `enemy-designer` — create the trial's threat (Cyclops, Sirens, etc.)
+6. `luau-scripter` — write the trial's game logic
+7. `sound-designer` → `vfx-designer` → `lighting-director` — polish
+8. `luau-reviewer` — code review
+9. `roblox-playtester` — QA
+
+### Agent pipeline for the lobby ship
+1. `roblox-architect` — design ship layout with all feature areas
+2. `world-builder` — build the trireme structure
+3. `interior-designer` — plan each deck area (shop, altar, oracle, etc.)
+4. `set-dresser` + `detail-architect` — furnish and detail
+5. `lighting-director` — warm, inviting lobby atmosphere
+6. `ui-designer` — shop UI, blessing altar UI, quest UI
